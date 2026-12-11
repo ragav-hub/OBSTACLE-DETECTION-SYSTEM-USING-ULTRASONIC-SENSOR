@@ -53,7 +53,70 @@ Step 7: Save Your Work
 
 
 ## Code:
+```
+#define TRIG_PIN 9
+#define ECHO_PIN 10
+#define LED_PIN 13
 
+
+long duration;
+float distance;
+
+
+void setup()
+{
+  pinMode(TRIG_PIN, OUTPUT);
+  pinMode(ECHO_PIN, INPUT);
+  pinMode(LED_PIN, OUTPUT);
+
+
+  Serial.begin(9600);
+}
+
+
+void loop()
+{
+  // Generate ultrasonic pulse
+  digitalWrite(TRIG_PIN, LOW);
+  delayMicroseconds(2);
+
+
+  digitalWrite(TRIG_PIN, HIGH);
+  delayMicroseconds(10);
+
+
+  digitalWrite(TRIG_PIN, LOW);
+
+
+  // Read echo duration
+  duration = pulseIn(ECHO_PIN, HIGH);
+
+
+  // Calculate distance in cm
+  distance = duration * 0.0343 / 2;
+
+
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+
+  // Obstacle detection
+  if (distance < 20 && distance > 0)
+  {
+    digitalWrite(LED_PIN, HIGH);
+    Serial.println("Obstacle Detected!");
+  }
+  else
+  {
+    digitalWrite(LED_PIN, LOW);
+    Serial.println("No Obstacle");
+  }
+
+
+  delay(500);
+}
+```
 
 ## Output:
  
